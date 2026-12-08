@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Buku Induk Siswa Digital Kurikulum Merdeka - SD Negeri Kapuk 01">
+  <meta name="theme-color" content="#4A3525">
+
+  <title>Buku Induk Siswa Digital - SD Negeri Kapuk 01</title>
+
+  <!-- Pengaturan Favicon & Ikon Perangkat -->
+  <link rel="icon" type="image/png" href="logo-sdnkapuk01.png">
+  <link rel="shortcut icon" type="image/png" href="logo-sdnkapuk01.png">
+  <link rel="apple-touch-icon" href="logo-sdnkapuk01.png">
+
+  <!-- Tailwind CSS & Font Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #FAF8F5;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Frame Penuh Tanpa Border */
+    #gas-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      z-index: 10;
+    }
+
+    /* Transisi Halus Layar Pemuatan */
+    #splash-screen {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-[#1F1812] select-none">
+
+  <!-- Layar Pemuatan Awal (Otomatis hilang saat aplikasi GAS siap) -->
+  <div id="splash-screen" class="fixed inset-0 z-20 bg-[#FAF8F5] flex flex-col items-center justify-center p-6 text-center">
+    <div class="w-20 h-20 rounded-2xl bg-[#F3ECE4] border border-[#E6DDD2] shadow-sm flex items-center justify-center p-2.5 mb-4">
+      <img src="logo-sdnkapuk01.png"
+           alt="Logo SD Negeri Kapuk 01"
+           onerror="this.onerror=null; this.src='https://placehold.co/80x80/4A3525/F3ECE4?text=BI';"
+           class="w-full h-full object-contain rounded-xl">
+    </div>
+
+    <h1 class="text-base sm:text-lg font-bold text-[#4A3525] tracking-tight">
+      Buku Induk Siswa Digital
+    </h1>
+    <p class="text-xs sm:text-sm font-medium text-[#1F1812]/70 mt-0.5">
+      SD NEGERI KAPUK 01 &bull; Kurikulum Merdeka
+    </p>
+
+    <!-- Indikator Spinner -->
+    <div class="mt-6 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F3ECE4] border border-[#E6DDD2]">
+      <div class="w-4 h-4 border-2 border-[#4A3525] border-t-transparent rounded-full animate-spin"></div>
+      <span class="text-xs font-semibold text-[#4A3525]">Memuat sistem database...</span>
+    </div>
+
+    <!-- Tombol Cadangan jika koneksi lambat -->
+    <div id="fallback-action" class="hidden mt-5">
+      <a href="https://script.google.com/macros/s/AKfycbxuwQtsMVZE2lFcLtbxUY1wk4zvl2L8MnVbv9UuZ0eph2VsR1iDEmj61U5uKDwf8OfU/exec"
+         target="_top"
+         class="inline-block px-4 py-2 bg-[#4A3525] hover:bg-[#36261A] text-white text-xs font-semibold rounded-xl shadow-xs transition">
+        Buka Aplikasi Secara Langsung &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Iframe Google Apps Script Web App -->
+  <iframe
+    id="gas-frame"
+    src="https://script.google.com/macros/s/AKfycbxuwQtsMVZE2lFcLtbxUY1wk4zvl2L8MnVbv9UuZ0eph2VsR1iDEmj61U5uKDwf8OfU/exec"
+    title="Buku Induk Siswa Digital - SD Negeri Kapuk 01"
+    allow="camera; microphone; geolocation; fullscreen; clipboard-read; clipboard-write"
+    allowfullscreen
+    loading="eager">
+  </iframe>
+
+  <script>
+    (function () {
+      const iframe = document.getElementById('gas-frame');
+      const splash = document.getElementById('splash-screen');
+      const fallbackAction = document.getElementById('fallback-action');
+      let isLoaded = false;
+
+      // Hilangkan splash screen saat iframe selesai dimuat
+      iframe.addEventListener('load', function () {
+        isLoaded = true;
+        setTimeout(function () {
+          splash.classList.add('fade-out');
+        }, 300);
+      });
+
+      // Tampilkan tombol cadangan jika lebih dari 10 detik belum selesai memuat
+      setTimeout(function () {
+        if (!isLoaded && fallbackAction) {
+          fallbackAction.classList.remove('hidden');
+        }
+      }, 10000);
+    })();
+  </script>
+</body>
+</html>
